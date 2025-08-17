@@ -15,3 +15,11 @@ class Finding:
     value: str
     start: int
     end: int
+
+
+@dataclass(frozen=True)
+class RedactionResult:
+    redacted_text: str
+    findings_count: int
+    category_counts: dict[str, int] = field(default_factory=dict)
+    token_map: dict[str, str] = field(default_factory=dict)

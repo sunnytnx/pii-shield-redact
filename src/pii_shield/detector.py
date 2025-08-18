@@ -28,3 +28,28 @@ def luhn_valid(number_str: str) -> bool:
                 d -= 9
         checksum += d
     return checksum % 10 == 0
+
+
+def detect_findings(
+    text: str,
+    categories: Sequence[str] | None = None,
+) -> list[Finding]:
+    """Scan text for non-overlapping PII and secret findings ordered by offset."""
+    allowed = set(categories) if categories is not None else None
+    raw_hits: list[Finding] = []
+    for cat, regex in _PATTERNS:
+        if allowed is not None and cat not in allowed:
+            continue
+        for m in regex.finditer(text):
+            val = m.group(0)
+            if cat == "CARD" and not luhn_valid(val):
+                continue
+            raw_hits.append(Finding(category=cat, value=val, start=m.start(), end=m.end()))
+    raw_hits.sort(key=lambda f: (f.start, -(f.end - f.start)))
+    filtered: list[Finding] = []
+    last_end = -1
+    for f in raw_hits:
+        if f.start >= last_end:
+            filtered.append(f)
+            last_end = f.end
+    return filtered

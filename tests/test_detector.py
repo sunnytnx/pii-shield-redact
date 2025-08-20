@@ -11,3 +11,7 @@ def test_luhn_checksum_and_pii_detection() -> None:
     assert set(cats) == {"EMAIL", "SSN", "API_KEY", "PHONE"}
 
 
+def test_category_filtering() -> None:
+    txt = "Mail a@b.com and SSN 123-45-6789"
+    only_email = detect_findings(txt, categories=("EMAIL",))
+    assert len(only_email) == 1 and only_email[0].category == "EMAIL"

@@ -45,3 +45,13 @@ class RedactionVault:
             category_counts=dict(cat_counts),
             token_map=local_map,
         )
+
+    def restore(self, text: str) -> str:
+        restored = text
+        for token, val in self._token_to_val.items():
+            restored = restored.replace(token, val)
+        return restored
+
+
+def redact_text(text: str) -> RedactionResult:
+    return RedactionVault().redact(text)

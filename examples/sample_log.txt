@@ -1,0 +1,1 @@
+User bob@company.io failed auth with key sk-abcdef1234567890.

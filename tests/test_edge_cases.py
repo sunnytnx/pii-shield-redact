@@ -7,3 +7,6 @@ def test_rejects_short_digits_and_non_luhn_numbers() -> None:
     assert all(h.category != "CARD" for h in hits)
 
 
+def test_aws_and_github_key_detection() -> None:
+    hits = detect_findings("AKIAIOSFODNN7EXAMPLE and ghp_1234567890abcdef1234")
+    assert len(hits) == 2

@@ -14,3 +14,10 @@ def test_vault_redacts_and_restores_consistently() -> None:
     assert vault.restore("Replied to <EMAIL_1>") == "Replied to alice@example.com"
 
 
+def test_cli_and_quickstart(capsys) -> None:
+    assert main(["Reach me at sam@test.io"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["count"] == 1
+    assert redact_text("clean text").findings_count == 0
+    proc = subprocess.run([sys.executable, "examples/quickstart.py"], text=True, capture_output=True)
+    assert proc.returncode == 0
